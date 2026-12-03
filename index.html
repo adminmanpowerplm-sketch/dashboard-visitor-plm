@@ -193,10 +193,6 @@ footer{color:var(--muted);font-size:12px;margin-top:26px;border-top:1px solid va
     <div id="tblCount" style="color:var(--muted);font-size:12.5px;margin-top:10px"></div>
   </div>
 
-  <h2>Eviden per Perusahaan <small>&middot; 77 file dari folder Drive SSCP-HSE-FORM-01-R0</small></h2>
-  <div class="panel"><div class="evgrid" id="evGrid"></div>
-  <div style="color:var(--muted);font-size:12.5px;margin-top:10px">Tidak ada file eviden untuk: Kole Jaya Makmur, Luan Tire Indonesia, Sembrani Reka Teknik, Servistama Pro Indonesia.</div></div>
-
   <footer>Dashboard Visitor PLM &middot; Site SSCP, Sebuku &middot; Sumber: Database_Visitor_PLM.xlsx (sheet Database Visitor, 200 baris &rarr; 6 duplikat digabung, 1 baris tanpa tanggal dilewati &rarr; 193 kunjungan) dan folder Drive eviden (77 file). Tanggal acuan 3 Des 2026. Versi statis untuk GitHub Pages &mdash; verifikasi &amp; extra hari hanya tersimpan di browser ini.</footer>
 </div>
 
@@ -320,10 +316,6 @@ function renderTable() {
   $('#tblCount').textContent = `Menampilkan ${rows.length} dari ${VISITORS.length} kunjungan.`;
   return rows;
 }
-function renderEvGrid() {
-  const keys = Object.keys(EVIDENCE).sort((a, b) => EVIDENCE[b].files.length - EVIDENCE[a].files.length);
-  $('#evGrid').innerHTML = keys.map(k => `<div class="ev"><b>${esc(EVIDENCE[k].display)}</b><span>${EVIDENCE[k].files.length} file</span><br><button data-ev="${k}">Lihat file eviden</button></div>`).join('');
-}
 function openEv(k) {
   const g = EVIDENCE[k];
   if (!g) return;
@@ -332,7 +324,7 @@ function openEv(k) {
   $('#mBody').innerHTML = g.files.map(f => `<div class="file"><a href="${f.u}" target="_blank" rel="noopener">${esc(f.n)}</a><span class="sz">${f.mb} MB</span></div>`).join('');
   $('#modal').classList.add('open');
 }
-function renderAll() { renderLists(); renderDonut(); renderMonthly(); renderTopco(); renderTable(); renderEvGrid(); }
+function renderAll() { renderLists(); renderDonut(); renderMonthly(); renderTopco(); renderTable(); }
 document.addEventListener('click', e => {
   const t = e.target;
   if (t.dataset.ver) { verified.add(+t.dataset.ver); save(); renderAll(); toast('Ditandai selesai terverifikasi (tersimpan di browser ini).'); }
